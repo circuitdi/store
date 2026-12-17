@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemeliharaan Terjadwal — NAMA BRAND</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#F6F4EF',
+                        ink: '#181817',
+                        'ink-muted': '#57534E',
+                        rule: '#DCD8CE',
+                        accent: '#D94E1F',
+                        status: '#15803D',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Gaya dasar editorial & kertas hangat */
+        body {
+            background-color: #F6F4EF;
+            color: #181817;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Animasi kedip pelan untuk indikator status */
+        @keyframes soft-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .status-dot {
+            animation: soft-pulse 2.4s ease-in-out infinite;
+        }
+
+        /* Animasi SVG teknis: rotasi mekanisme presisi */
+        @keyframes gear-turn {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes gear-turn-rev {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .tech-spin {
+            transform-origin: center;
+            animation: gear-turn 24s linear infinite;
+        }
+        .tech-spin-rev {
+            transform-origin: center;
+            animation: gear-turn-rev 16s linear infinite;
+        }
+
+        /* Animasi aliran data pada jalur SVG */
+        @keyframes dash-flow {
+            to { stroke-dashoffset: -24; }
+        }
+        .signal-line {
+            stroke-dasharray: 4 4;
+            animation: dash-flow 1.4s linear infinite;
+        }
+
+        /* Pola garis diagonal halus pada bar progres */
+        @keyframes stripe-move {
+            from { background-position: 0 0; }
+            to { background-position: 24px 0; }
+        }
+        .progress-fill {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                #D94E1F,
+                #D94E1F 6px,
+                #C44216 6px,
+                #C44216 12px
+            );
+            background-size: 24px 24px;
+            animation: stripe-move 1.8s linear infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-accent selection:text-paper">
+
+    <!-- Header Tipis Editorial -->
+    <header class="w-full border-b border-rule px-6 sm:px-10 lg:px-14 py-4">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <!-- Ganti teks brand sesuai kebutuhan -->
+                <span class="font-bold tracking-tight text-base sm:text-lg uppercase">NAMA BRAND</span>
+                <span class="hidden sm:inline-block text-rule">/</span>
+                <span class="hidden sm:inline-block font-mono text-xs text-ink-muted">MAINTENANCE</span>
+            </div>
+
+            <div class="flex items-center gap-2 font-mono text-xs text-ink">
+                <span class="inline-block w-2 h-2 rounded-full bg-status status-dot" aria-hidden="true"></span>
+                <span>503 · Pemeliharaan</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama: Grid Asimetris -->
+    <main class="w-full flex-1 flex items-center px-6 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20">
+        <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            
+            <!-- Kolom Kiri (7 kolom): Teks, Hitung Mundur, Bar Progres, Tabel Info, Kontak -->
+            <section class="lg:col-span-7 flex flex-col">
+                <p class="font-mono text-xs uppercase tracking-widest text-accent mb-4">
+                    Pemberitahuan Sistem
+                </p>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-ink mb-5">
+                    Kami sedang merapikan sistem.
+                </h1>
+
+                <p class="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl mb-10">
+                    Saat ini website sedang dalam pemeliharaan terjadwal untuk pembaruan server dan peningkatan performa. Mohon maaf atas ketidaknyamanannya—kami akan segera kembali.
+                </p>
+
+                <!-- Hitung Mundur Tipografis Rapi -->
+                <div class="mb-9 pb-8 border-b border-rule">
+                    <div class="flex items-baseline justify-between mb-2">
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                            Estimasi Waktu Kembali
+                        </span>
+                        <span class="font-mono text-[11px] text-ink-muted">WIB</span>
+                    </div>
+                    <div class="font-mono text-3xl sm:text-5xl font-semibold tracking-tight tabular-nums text-ink flex items-baseline gap-2 sm:gap-3">
+                        <span id="hours">01</span>
+                        <span class="text-ink-muted/50 font-normal">:</span>
+                        <span id="minutes">45</span>
+                        <span class="text-ink-muted/50 font-normal">:</span>
+                        <span id="seconds">00</span>
+                    </div>
+                    <div class="font-mono text-[10px] sm:text-xs text-ink-muted mt-2 flex gap-7 sm:gap-12 pl-0.5">
+                        <span>JAM</span>
+                        <span>MENIT</span>
+                        <span>DETIK</span>
+                    </div>
+                </div>
+
+                <!-- Bar Progres Horizontal Tipis dengan Tick Marks -->
+                <div class="mb-10">
+                    <div class="flex items-center justify-between font-mono text-xs mb-2.5">
+                        <span class="text-ink-muted">Progres Pembaruan</span>
+                        <span id="progress-label" class="font-semibold text-ink tabular-nums">72%</span>
+                    </div>
+                    <!-- Track -->
+                    <div class="relative w-full h-2.5 bg-rule/60 overflow-hidden">
+                        <div id="progress-bar" class="h-full progress-fill transition-all duration-700" style="width: 72%;"></div>
+                    </div>
+                    <!-- Tick Marks -->
+                    <div class="flex justify-between items-center mt-1.5 font-mono text-[10px] text-ink-muted/80 select-none">
+                        <span class="flex flex-col items-start"><span class="w-px h-1.5 bg-ink/40 mb-0.5"></span>0%</span>
+                        <span class="flex flex-col items-center"><span class="w-px h-1.5 bg-ink/30 mb-0.5"></span>25%</span>
+                        <span class="flex flex-col items-center"><span class="w-px h-1.5 bg-ink/30 mb-0.5"></span>50%</span>
+                        <span class="flex flex-col items-center"><span class="w-px h-1.5 bg-ink/30 mb-0.5"></span>75%</span>
+                        <span class="flex flex-col items-end"><span class="w-px h-1.5 bg-ink/40 mb-0.5"></span>100%</span>
+                    </div>
+                </div>
+
+                <!-- Tabel Informasi Ringkas 1px -->
+                <dl class="border-t border-rule text-sm mb-10">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 py-3 border-b border-rule gap-1">
+                        <dt class="sm:col-span-4 font-mono text-xs text-ink-muted uppercase tracking-wide self-center">Estimasi Selesai</dt>
+                        <dd id="eta-time" class="sm:col-span-8 font-medium text-ink">Hari ini, pukul 18:15 WIB</dd>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 py-3 border-b border-rule gap-1">
+                        <dt class="sm:col-span-4 font-mono text-xs text-ink-muted uppercase tracking-wide self-center">Status Saat Ini</dt>
+                        <dd class="sm:col-span-8 font-medium text-ink">Pembaruan database &amp; optimasi jaringan</dd>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 py-3 border-b border-rule gap-1">
+                        <dt class="sm:col-span-4 font-mono text-xs text-ink-muted uppercase tracking-wide self-center">Kode Referensi</dt>
+                        <dd class="sm:col-span-8 font-mono text-xs sm:text-sm text-ink tabular-nums">MNT-2026-1217</dd>
+                    </div>
+                </dl>
+
+                <!-- Kontak Langsung & Tombol Muat Ulang -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+                        <a href="mailto:halo@namadomain.com" class="underline underline-offset-4 decoration-ink/40 hover:decoration-accent hover:text-accent transition-colors">
+                            halo@namadomain.com
+                        </a>
+                        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-ink/40 hover:decoration-accent hover:text-accent transition-colors font-mono text-xs sm:text-sm tabular-nums">
+                            0812-3456-7890
+                        </a>
+                    </div>
+
+                    <button id="refresh-btn" type="button" class="self-start sm:self-auto px-4 py-2 border border-ink bg-transparent text-ink hover:bg-ink hover:text-paper font-mono text-xs uppercase tracking-wider transition-colors duration-150 cursor-pointer active:translate-y-px">
+                        Muat Ulang Halaman
+                    </button>
+                </div>
+                <p id="status-note" class="font-mono text-xs text-accent mt-3 min-h-[1.25rem] opacity-0 transition-opacity duration-200"></p>
+            </section>
+
+            <!-- Kolom Kanan (5 kolom): Ilustrasi SVG Garis Teknis Minimalis -->
+            <aside class="lg:col-span-5 flex flex-col items-center lg:items-end">
+                <div class="w-full max-w-sm border border-rule p-6 sm:p-8 relative bg-paper">
+                    <!-- Penanda sudut teknis -->
+                    <span class="absolute -top-1 -left-1 w-2 h-2 border-t border-l border-ink"></span>
+                    <span class="absolute -top-1 -right-1 w-2 h-2 border-t border-r border-ink"></span>
+                    <span class="absolute -bottom-1 -left-1 w-2 h-2 border-b border-l border-ink"></span>
+                    <span class="absolute -bottom-1 -right-1 w-2 h-2 border-b border-r border-ink"></span>
+
+                    <div class="flex items-center justify-between font-mono text-[10px] text-ink-muted uppercase tracking-widest mb-4">
+                        <span>FIG. 01 — SISTEM</span>
+                        <span>LIVE SYNC</span>
+                    </div>
+
+                    <!-- SVG Diagram Mekanisme & Alur Server -->
+                    <svg viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink" role="img" aria-label="Diagram teknis pemeliharaan server">
+                        <!-- Grid bantu tipis -->
+                        <path d="M0 60H280M0 120H280M0 180H280M70 0V240M140 0V240M210 0V240" stroke="#DCD8CE" stroke-width="0.75"/>
+
+                        <!-- Jalur data putus-putus -->
+                        <path d="M40 188 H115 V120 H165" stroke="#D94E1F" stroke-width="1.25" class="signal-line"/>
+                        <path d="M165 120 H240" stroke="#181817" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+
+                        <!-- Mekanisme Roda Gigi Besar (kiri atas) -->
+                        <g transform="translate(108, 108)">
+                            <g class="tech-spin">
+                                <circle cx="0" cy="0" r="36" stroke="#181817" stroke-width="1.25"/>
+                                <circle cx="0" cy="0" r="24" stroke="#181817" stroke-width="0.75" stroke-dasharray="4 3"/>
+                                <circle cx="0" cy="0" r="8" stroke="#D94E1F" stroke-width="1.5"/>
+                                <!-- Gigi presisi -->
+                                <path d="M0 -42V-36M0 36V42M-42 0H-36M36 0H42M-30 -30L-25.5 -25.5M25.5 25.5L30 30M30 -30L25.5 -25.5M-25.5 25.5L-30 30" stroke="#181817" stroke-width="2"/>
+                            </g>
+                        </g>
+
+                        <!-- Mekanisme Roda Gigi Kecil (kanan atas) -->
+                        <g transform="translate(172, 82)">
+                            <g class="tech-spin-rev">
+                                <circle cx="0" cy="0" r="20" stroke="#181817" stroke-width="1.25"/>
+                                <circle cx="0" cy="0" r="6" fill="#F6F4EF" stroke="#181817" stroke-width="1.25"/>
+                                <path d="M0 -25V-20M0 20V25M-25 0H-20M20 0H25M-18 -18L-14 -14M14 14L18 18M18 -18L14 -14M-14 14L-18 18" stroke="#181817" stroke-width="1.75"/>
+                            </g>
+                        </g>
+
+                        <!-- Blok node server minimalis (bawah) -->
+                        <rect x="24" y="172" width="44" height="32" fill="#F6F4EF" stroke="#181817" stroke-width="1.25"/>
+                        <line x1="32" y1="184" x2="60" y2="184" stroke="#181817" stroke-width="1"/>
+                        <line x1="32" y1="192" x2="50" y2="192" stroke="#181817" stroke-width="1"/>
+                        <circle cx="58" cy="192" r="2" fill="#15803D" class="status-dot"/>
+
+                        <rect x="196" y="172" width="60" height="32" fill="#F6F4EF" stroke="#181817" stroke-width="1.25"/>
+                        <line x1="204" y1="184" x2="248" y2="184" stroke="#181817" stroke-width="1"/>
+                        <line x1="204" y1="192" x2="234" y2="192" stroke="#D94E1F" stroke-width="1.5"/>
+
+                        <!-- Titik simpul -->
+                        <circle cx="165" cy="120" r="3" fill="#D94E1F"/>
+                    </svg>
+
+                    <div class="mt-4 pt-3 border-t border-rule flex items-center justify-between font-mono text-[10px] text-ink-muted">
+                        <span>DB_MIGRATION</span>
+                        <span class="text-status font-medium">● OK</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer Tipis -->
+    <footer class="w-full border-t border-rule px-6 sm:px-10 lg:px-14 py-4">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
+            <span>&copy; 2026 NAMA BRAND. Seluruh hak cipta dilindungi.</span>
+            <span>Pembaruan terjadwal · Terima kasih atas kesabaran Anda.</span>
+        </div>
+    </footer>
+
+    <script>
+        /* 1. Hitung Mundur Waktu Nyata (Default: 1 jam 45 menit dari sekarang) */
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const etaTimeEl = document.getElementById('eta-time');
+
+        const durationMs = (1 * 60 * 60 * 1000) + (45 * 60 * 1000);
+        const targetTime = Date.now() + durationMs;
+
+        // Tampilkan jam estimasi selesai yang selaras dengan target
+        const etaDate = new Date(targetTime);
+        const etaHour = String(etaDate.getHours()).padStart(2, '0');
+        const etaMinute = String(etaDate.getMinutes()).padStart(2, '0');
+        etaTimeEl.textContent = `Hari ini, pukul ${etaHour}:${etaMinute} WIB`;
+
+        function updateCountdown() {
+            const distance = Math.max(0, targetTime - Date.now());
+            const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((distance / (1000 * 60)) % 60);
+            const seconds = Math.floor((distance / 1000) % 60);
+
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        /* 2. Aksi Tombol Muat Ulang Halaman */
+        const refreshBtn = document.getElementById('refresh-btn');
+        const statusNote = document.getElementById('status-note');
+
+        refreshBtn.addEventListener('click', () => {
+            refreshBtn.disabled = true;
+            refreshBtn.textContent = 'Memeriksa...';
+            statusNote.textContent = 'Menghubungi server...';
+            statusNote.classList.remove('opacity-0');
+
+            setTimeout(() => {
+                refreshBtn.disabled = false;
+                refreshBtn.textContent = 'Muat Ulang Halaman';
+                statusNote.textContent = 'Sistem masih dalam pemeliharaan. Silakan coba kembali sebentar lagi.';
+            }, 900);
+        });
+    </script>
+</body>
+</html>
